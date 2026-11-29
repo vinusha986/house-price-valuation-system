@@ -198,10 +198,14 @@ def run_training_pipeline(
     return artifact
 
 
-def load_saved_artifact() -> dict | None:
-    if ARTIFACT_FILE.exists():
+def load_saved_artifact():
+    if not os.path.exists(ARTIFACT_FILE):
+        return None
+    try:
         return joblib.load(ARTIFACT_FILE)
-    return None
+    except Exception:
+        # Rebuild artifact automatically if Python/scikit-learn versions differ across environments
+        return None
 
 
 def predict_properties(artifact: dict, raw_df: pd.DataFrame) -> np.ndarray:

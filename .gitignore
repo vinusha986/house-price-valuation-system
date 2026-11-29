@@ -1,5 +1,6 @@
 __pycache__/
-*.pycod[]
+*.py[cod]
 venv/
-.env
+.venv/
 .DS_Store
+artifacts/

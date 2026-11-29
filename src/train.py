@@ -199,6 +199,7 @@ def run_training_pipeline(
 
 
 def load_saved_artifact():
+    import os
     if not os.path.exists(ARTIFACT_FILE):
         return None
     try:
